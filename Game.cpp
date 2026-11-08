@@ -28,7 +28,8 @@ Game::Game(Scene& scene) : m_scene(scene)
 {
     // Le quattro Geometry sono create una volta sola.
     const auto playerGeo = m_scene.addGeometry(
-        DecorativeShapes::robot(PLAYER_WIDTH, PLAYER_HEIGHT));
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.95f, 0.48f, 0.12f }));
     const auto floorGeo = m_scene.addGeometry(
         ShapeGenerator::rectangle(1.0f, 1.0f, {0.25f, 0.62f, 0.38f}));
     const auto obstacleGeo = m_scene.addGeometry(
@@ -68,13 +69,58 @@ Game::Game(Scene& scene) : m_scene(scene)
     updateModelMatrices();
 }
 
+
 void Game::createPlayer(std::size_t playerGeo)
 {
-    m_player.instanceIndex = m_scene.addInstance(playerGeo);
-    m_player.position = {-92.0f, FLOOR_Y + PLAYER_HEIGHT * 0.5f};
-    m_player.velocity = {0.0f, 0.0f};
+    m_player.position = { -92.0f, FLOOR_Y + PLAYER_HEIGHT * 0.5f };
+    m_player.velocity = { 0.0f, 0.0f };
     m_player.onGround = true;
+
+    // geometrie delle parti del player
+    const auto headGeo = m_scene.addGeometry(
+        ShapeGenerator::disk(0.5f, { 0.91f, 0.72f, 0.55f }));
+
+    const auto armGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.95f, 0.48f, 0.12f }));
+
+    const auto legGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.12f, 0.19f, 0.30f }));
+
+    const auto capGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.95f, 0.82f, 0.25f }));
+
+    const std::size_t geometries[] = {
+        legGeo, legGeo, armGeo, armGeo,
+        playerGeo, headGeo, capGeo
+    };
+
+    const glm::vec2 positions[] = {
+        {-1.05f, -4.1f}, {1.05f, -4.1f},
+        {-2.5f, -0.25f}, {2.5f, -0.25f},
+        {0.0f, -0.3f}, {0.0f, 3.45f},
+        {0.0f, 4.7f}
+    };
+
+    const glm::vec2 sizes[] = {
+        {1.1f, 2.7f}, {1.1f, 2.7f},
+        {0.9f, 3.5f}, {0.9f, 3.5f},
+        {3.7f, 4.6f}, {3.1f, 3.1f},
+        {3.5f, 1.0f}
+    };
+
+    for (int i = 0; i < 7; ++i)
+    {
+        const auto instance = m_scene.addInstance(geometries[i]);
+
+        m_player.partInstances.push_back(instance);
+        m_player.localTransforms.push_back(
+            makeModel(positions[i], sizes[i].x, sizes[i].y));
+    }
 }
+
 
 void Game::createFloor(std::size_t floorGeo)
 {
@@ -139,7 +185,13 @@ void Game::resize(float halfWidth)
 
 void Game::updateModelMatrices()
 {
-    m_scene.instance(m_player.instanceIndex).modelMatrix = makeModel(m_player.position);
+    const glm::mat4 playerModel = makeModel(m_player.position);
+
+    for (std::size_t i = 0; i < m_player.partInstances.size(); ++i)
+    {
+        m_scene.instance(m_player.partInstances[i]).modelMatrix =
+            playerModel * m_player.localTransforms[i];
+    }
 }
 
 void Game::collectCoins()

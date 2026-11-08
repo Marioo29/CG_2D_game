@@ -21,7 +21,8 @@ constexpr float COIN_PHASE_STEP = 0.8f;
 // Dati della simulazione, separati dalle GeometryInstance.
 struct AABB { glm::vec2 center; glm::vec2 halfSize; };
 struct Player {
-    std::size_t instanceIndex = 0;
+    std::vector<std::size_t> partInstances;
+    std::vector<glm::mat4> localTransforms;
     glm::vec2 position{0.0f};
     glm::vec2 velocity{0.0f};
     bool onGround = true;
