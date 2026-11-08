@@ -150,6 +150,7 @@ int main()
             game.update(dt, halfWidth, left, right, jump && !previousJump,
                         static_cast<float>(now));
             previousJump = jump;
+            landscape.update(dt);
 
             const std::string title = "Mountain Quest 2D | Cristalli: " +
                 std::to_string(game.score()) + " | A/D muovi - SPACE salta - R reset";

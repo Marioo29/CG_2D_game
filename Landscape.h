@@ -13,10 +13,14 @@ public:
     // Disegna il paesaggio prima del mondo di gioco.
     void draw(const Renderer& renderer) const;
     void clear();
+    void update(float dt);
 private:
     Scene m_scene;
-    // Genera una montagna sinusoidale con GL_TRIANGLE_STRIP.
-    // Restituisce i campioni del profilo locale, usati anche per gli alberi.
+
+    std::size_t m_flagInstance = 0;
+    bool m_hasFlag = false;
+    float m_flagTime = 0.0f;
+
     std::vector<glm::vec2> addMountain(
         float width, float height, float amplitude,
         float frequency, float phase, int segments,

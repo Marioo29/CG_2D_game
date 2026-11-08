@@ -201,9 +201,10 @@ Landscape::Landscape()
             "assets/stadium_flag.obj", flagMesh, error))
         {
             const auto flagGeo = m_scene.addGeometry(flagMesh);
-            const auto flag = m_scene.addInstance(flagGeo);
+            m_flagInstance = m_scene.addInstance(flagGeo);
+            m_hasFlag = true;
 
-            m_scene.instance(flag).modelMatrix =
+            m_scene.instance(m_flagInstance).modelMatrix =
                 model({ -46.0f, 49.0f }, { 16.0f, 10.0f });
         }
         else
@@ -212,6 +213,26 @@ Landscape::Landscape()
         }
     }
 
+}
+
+void Landscape::update(float dt)
+{
+    if (!m_hasFlag)
+        return;
+
+    m_flagTime += dt;
+
+    const float angle = 0.08f * std::sin(m_flagTime * 2.0f);
+
+    glm::mat4 M(1.0f);
+
+    M = glm::translate(M, glm::vec3(-53.0f, 49.0f, 0.0f));
+    M = glm::rotate(M, angle, glm::vec3(0.0f, 0.0f, 1.0f));
+
+    M = glm::translate(M, glm::vec3(7.0f, 0.0f, 0.0f));
+    M = glm::scale(M, glm::vec3(16.0f, 10.0f, 1.0f));
+
+    m_scene.instance(m_flagInstance).modelMatrix = M;
 }
 
 void Landscape::draw(const Renderer& renderer) const {
