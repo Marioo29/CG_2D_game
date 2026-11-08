@@ -37,7 +37,31 @@ Game::Game(Scene& scene) : m_scene(scene)
         DecorativeShapes::crystal(COIN_RADIUS));
 
     createPlayer(playerGeo);
+
     createFloor(floorGeo);
+    // campo:
+    const auto stripeGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.17f, 0.47f, 0.29f }));
+
+    for (int i = 0; i < 4; ++i)
+    {
+        const float x = -75.0f + i * 50.0f;
+
+        const auto stripe = m_scene.addInstance(stripeGeo);
+        m_scene.instance(stripe).modelMatrix =
+            makeModel({ x, FLOOR_Y - 3.0f }, 25.0f, 6.0f);
+    }
+
+    // linea bianca lungo il bordo del campo
+    const auto lineGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.90f, 0.92f, 0.88f }));
+
+    const auto line = m_scene.addInstance(lineGeo);
+    m_scene.instance(line).modelMatrix =
+        makeModel({ 0.0f, FLOOR_Y - 0.5f }, 200.0f, 0.6f);
+
     createObstacles(obstacleGeo);
     m_coinGeometryIndex = coinGeo;
     createCoins(coinGeo);
