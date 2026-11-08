@@ -152,8 +152,24 @@ int main()
             previousJump = jump;
             landscape.update(dt);
 
-            const std::string title = "Mountain Quest 2D | Cristalli: " +
-                std::to_string(game.score()) + " | A/D muovi - SPACE salta - R reset";
+
+            int ballsCollected = 0;
+
+            for (const Collectible& ball : game.coins())
+            {
+                if (ball.collected)
+                    ++ballsCollected;
+            }
+
+            std::string title = "After the Final Whistle | Balls: " +
+                std::to_string(ballsCollected) + "/7" +
+                " | A/D move - SPACE jump - R restart";
+
+            if (ballsCollected == 7)
+            {
+                title = "After the Final Whistle | 7/7 - All balls collected! Press R to restart";
+            }
+
             glfwSetWindowTitle(window, title.c_str());
 
             glClearColor(0.06f, 0.11f, 0.20f, 1.0f);
