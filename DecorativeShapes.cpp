@@ -84,21 +84,25 @@ MeshData crystal(float radius)
 MeshData platformRock()
 {
     MeshData mesh;
-    // Blocco unitario marrone. La Model Matrix lo scala alla dimensione
-    // dell'ostacolo; la collisione AABB rimane quella originale.
+
+    // struttura metallica della piattaforma
     addRectangle(mesh, -0.5f, -0.5f, 0.5f, 0.5f,
-                 {0.50f, 0.35f, 0.24f});
+        { 0.22f, 0.28f, 0.36f });
+
     return mesh;
 }
+
 
 MeshData grassStrip()
 {
     MeshData mesh;
-    // Sottile fascia verde che viene disegnata sopra il blocco.
-    // E' solo decorativa e non modifica le collisioni.
+
+    // Bordo metallico chiaro sopra la piattaforma.
     addRectangle(mesh, -0.5f, -0.5f, 0.5f, 0.5f,
-                 {0.26f, 0.72f, 0.33f});
+        { 0.55f, 0.65f, 0.75f });
+
     return mesh;
 }
+
 
 } // namespace DecorativeShapes
