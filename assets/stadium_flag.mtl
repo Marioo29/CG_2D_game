@@ -1,0 +1,8 @@
+# Materiali delle curve Hermite
+newmtl Curva_1
+Ka 0 0 0
+Kd 0.960784316 0.764705896 0.215686277
+Ks 0 0 0
+d 1
+illum 1
+
