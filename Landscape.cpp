@@ -4,6 +4,9 @@
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
+#include "PlayerShapeLoader.h"
+#include <iostream>
+#include <string>
 // ======================================================
 // FUNZIONI AUSILIARIE DI LANDSCAPE.CPP
 //
@@ -186,7 +189,29 @@ Landscape::Landscape()
                     model({ x, 51.0f }, { 3.5f, 3.5f });
             }
         }
+        const auto pole = m_scene.addInstance(poleGeo);
+        m_scene.instance(pole).modelMatrix =
+            model({ -53.0f, 45.0f }, { 1.0f, 19.0f });
+
+        // bandiera:
+        MeshData flagMesh;
+        std::string error;
+
+        if (PlayerShapeLoader::load(
+            "assets/stadium_flag.obj", flagMesh, error))
+        {
+            const auto flagGeo = m_scene.addGeometry(flagMesh);
+            const auto flag = m_scene.addInstance(flagGeo);
+
+            m_scene.instance(flag).modelMatrix =
+                model({ -46.0f, 49.0f }, { 16.0f, 10.0f });
+        }
+        else
+        {
+            std::cerr << error << '\n';
+        }
     }
+
 }
 
 void Landscape::draw(const Renderer& renderer) const {
