@@ -38,8 +38,18 @@ Game::Game(Scene& scene) : m_scene(scene)
         ShapeGenerator::rectangle(1.0f, 1.0f, {0.25f, 0.62f, 0.38f}));
     const auto obstacleGeo = m_scene.addGeometry(
         DecorativeShapes::platformRock());
-    const auto coinGeo = m_scene.addGeometry(
-        DecorativeShapes::crystal(COIN_RADIUS));
+
+    MeshData footballMesh;
+    std::string error;
+
+    if (!PlayerShapeLoader::load(
+        "assets/football.obj", footballMesh, error))
+    {
+        std::cerr << error << '\n';
+        footballMesh = DecorativeShapes::crystal(COIN_RADIUS);
+    }
+
+    const auto coinGeo = m_scene.addGeometry(footballMesh);
 
     createPlayer(playerGeo);
 
@@ -155,6 +165,7 @@ void Game::createObstacles(std::size_t obstacleGeo)
     }
 }
 
+// adesso football = coins
 void Game::createCoins(std::size_t coinGeo)
 {
     const std::vector<glm::vec2> positions = {
@@ -166,7 +177,8 @@ void Game::createCoins(std::size_t coinGeo)
         coin.instanceIndex = m_scene.addInstance(coinGeo);
         coin.position = pos;
         coin.collected = false;
-        m_scene.instance(coin.instanceIndex).modelMatrix = makeModel(pos);
+        m_scene.instance(coin.instanceIndex).modelMatrix =
+            makeModel(pos, 5.5f, 3.2f);
         m_coins.push_back(coin);
     }
 }
