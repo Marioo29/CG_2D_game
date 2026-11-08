@@ -95,68 +95,41 @@ void Landscape::addTree(float x, float groundY, float size,
         model({x, groundY + trunkH + 5.0f * size}, {6.0f * size, 7.0f * size});
 }
 
-Landscape::Landscape() {
-    // Le tre montagne condividono la stessa base nel mondo.
-    const glm::vec2 mountainPosition(-160.0f, -65.0f);
-    const float width = 320.0f;
-    const int segments = 160; // passo orizzontale = 2 unita'
 
-    addMountain(width, 60.0f, 25.0f, 0.08f, 0.0f, segments,
-                mountainPosition, {0.35f, 0.52f, 0.69f});
-    addMountain(width, 40.0f, 15.0f, 0.10f, 0.8f, segments,
-                mountainPosition, {0.23f, 0.48f, 0.55f});
-    // Salviamo i campioni della collina vicina per appoggiarvi gli alberi.
-    const std::vector<glm::vec2> nearProfile =
-        addMountain(width, 26.0f, 8.0f, 0.12f, 1.5f, segments,
-                    mountainPosition, {0.17f, 0.40f, 0.34f});
+Landscape::Landscape()
+{
+    // Geometria condivisa dalle gradinate.
+    const std::size_t standGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.10f, 0.14f, 0.21f }));
 
-    // Una sola mesh rettangolare per TUTTI i tronchi.
-    const std::size_t trunkGeo = m_scene.addGeometry(
-        ShapeGenerator::rectangle(1.0f,1.0f,{0.33f,0.23f,0.17f}));
+    // Bordo chiaro di ogni gradinata.
+    const std::size_t edgeGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.24f, 0.30f, 0.39f }));
 
-    // Una sola mesh triangolare per TUTTE le chiome.
-    MeshData crown;
-    const glm::vec3 green(0.10f,0.31f,0.25f);
-    appendTriangle(crown, {-0.5f,-0.5f}, {0.5f,-0.5f}, {0.0f,0.5f}, green);
-    const std::size_t crownGeo = m_scene.addGeometry(crown);
-
-    // Alberi posizionati sulla collina vicina mediante y(x).
-    // Le posizioni evitano una disposizione perfettamente regolare.
-
-// Posizioni orizzontali degli alberi nel mondo.
-    const std::vector<float> treeX = {
-        -130, -117, -103, -91, -77, -63, -48,
-        -34, -20, -7, 9, 23, 37, 51,
-        66, 80, 95, 111, 127
+    const glm::vec2 centers[] = {
+        {0.0f, 16.0f},
+        {0.0f, 24.0f},
+        {0.0f, 32.0f}
     };
 
-    // Parametri della collina piu' vicina.
-    const float hillHeight = 26.0f;
-    const float hillAmplitude = 8.0f;
-    const float hillFrequency = 0.12f;
-    const float hillPhase = 1.5f;
-
-    for (std::size_t i = 0; i < treeX.size(); ++i)
+    const glm::vec2 sizes[] = {
+        {210.0f, 6.0f},
+        {185.0f, 6.0f},
+        {160.0f, 6.0f}
+    };
+    for (int i = 0; i < 3; ++i)
     {
-        // Coordinata X dell'albero nel mondo.
-        float worldX = treeX[i];
+        const auto stand = m_scene.addInstance(standGeo);
+        m_scene.instance(stand).modelMatrix =
+            model(centers[i], sizes[i]);
 
-        // Conversione nel riferimento locale della collina.
-        float localX = worldX - mountainPosition.x;
-
-        // Altezza della superficie della collina.
-        float localY = hillHeight + hillAmplitude * std::sin(hillFrequency * localX + hillPhase);
-
-        // Conversione della quota in coordinate mondo.
-        float worldY = mountainPosition.y + localY;
-
-        // Dimensione dell'albero.
-        float scale = 0.72f + 0.13f * static_cast<float>(i % 4);
-
-        // Posiziona la base del tronco sulla collina, definendo la matrice di modellazione per ogni albero
-        addTree(worldX, worldY, scale, trunkGeo, crownGeo);
+        const auto edge = m_scene.addInstance(edgeGeo);
+        m_scene.instance(edge).modelMatrix =
+            model({ 0.0f, centers[i].y + sizes[i].y * 0.5f },
+                { sizes[i].x, 1.5f });
     }
-
 }
 
 void Landscape::draw(const Renderer& renderer) const {
