@@ -172,6 +172,13 @@ void Game::update(float dt, float halfWidth, bool left, bool right, bool jumpPre
     m_currentTime = currentTime;
     // Ordine: fisica/collisioni, sincronizzazione grafica, raccolta.
     updatePlayer(dt, halfWidth, left, right, jumpPressed);
+
+    // Aggiorna l'animazione solo mentre il personaggio cammina.
+    if (m_player.onGround && m_player.velocity.x != 0.0f)
+    {
+        m_walkTime += 9.0f * dt;
+    }
+
     updateModelMatrices();
     collectCoins();
 }
@@ -183,16 +190,46 @@ void Game::resize(float halfWidth)
         makeModel({0.0f, FLOOR_Y - 3.0f}, 2.0f * halfWidth, 6.0f);
 }
 
+
 void Game::updateModelMatrices()
 {
     const glm::mat4 playerModel = makeModel(m_player.position);
 
+    const bool walking =
+        m_player.onGround && m_player.velocity.x != 0.0f;
+
+    const float swing = walking
+        ? 0.28f * std::sin(m_walkTime)
+        : 0.0f;
+
     for (std::size_t i = 0; i < m_player.partInstances.size(); ++i)
     {
+        glm::mat4 local = m_player.localTransforms[i];
+
+        if (i < 2)
+        {
+            const float x = (i == 0) ? -1.05f : 1.05f;
+            const float angle = (i == 0) ? swing : -swing;
+
+            // ruoto la gamba
+            glm::mat4 rotation(1.0f);
+            rotation = glm::translate(
+                rotation, glm::vec3(x, -2.75f, 0.0f));
+
+            rotation = glm::rotate(
+                rotation, angle, glm::vec3(0.0f, 0.0f, 1.0f));
+
+            rotation = glm::translate(
+                rotation, glm::vec3(-x, 2.75f, 0.0f));
+
+            local = rotation * local;
+        }
+
         m_scene.instance(m_player.partInstances[i]).modelMatrix =
-            playerModel * m_player.localTransforms[i];
+            playerModel * local;
     }
 }
+
 
 void Game::collectCoins()
 {
@@ -220,10 +257,12 @@ void Game::reset()
     m_player.velocity = {0.0f, 0.0f};
     m_player.onGround = true;
     m_score = 0;
+    m_walkTime = 0.0f;
     for (Collectible& coin : m_coins) {
         coin.collected = false;
         m_scene.instance(coin.instanceIndex).visible = true;
     }
+
     updateModelMatrices();
 }
 

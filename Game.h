@@ -58,6 +58,9 @@ private:
     std::size_t m_coinGeometryIndex = 0;
     float m_currentTime = 0.0f;
 
+    // per animazione gambe
+    float m_walkTime = 0.0f;
+
     void createPlayer(std::size_t playerGeo);
     void createFloor(std::size_t floorGeo);
     void createObstacles(std::size_t obstacleGeo);
