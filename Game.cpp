@@ -6,6 +6,10 @@
 #include <array>
 #include <cmath>
 
+#include "PlayerShapeLoader.h"
+#include <iostream>
+#include <string>
+
 using namespace GameConfig;
 
 namespace {

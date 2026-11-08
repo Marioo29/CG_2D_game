@@ -13,6 +13,9 @@
     <Filter Include="Third-party">
       <UniqueIdentifier>{34CD283A-5009-5DD9-B8E2-0B8B6EA2D7FD}</UniqueIdentifier>
     </Filter>
+    <Filter Include="assets">
+      <UniqueIdentifier>{4f452d06-8ff2-4535-a8c9-26ff1f9b2e01}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BackgroundRenderer.cpp">
@@ -125,6 +128,7 @@
     <ClInclude Include="ShapeGenerator.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PlayerShapeLoader.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\background.frag">
@@ -145,5 +149,13 @@
     <None Include="README.md" />
     <None Include=".gitignore" />
     <None Include="packages.config" />
+    <None Include="..\..\Downloads\Hermite_Modeller_VisualStudio_2022\football.mtl">
+      <Filter>assets</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\Downloads\Hermite_Modeller_VisualStudio_2022\football_shape.txt">
+      <Filter>assets</Filter>
+    </Text>
   </ItemGroup>
 </Project>
