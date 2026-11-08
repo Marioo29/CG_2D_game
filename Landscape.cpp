@@ -119,6 +119,12 @@ Landscape::Landscape()
         {185.0f, 6.0f},
         {160.0f, 6.0f}
     };
+
+    // la geometria condivisa da TUTTI i sedili.
+    const std::size_t seatGeo = m_scene.addGeometry(
+        ShapeGenerator::rectangle(1.0f, 1.0f,
+            { 0.34f, 0.43f, 0.57f }));
+
     for (int i = 0; i < 3; ++i)
     {
         const auto stand = m_scene.addInstance(standGeo);
@@ -129,6 +135,19 @@ Landscape::Landscape()
         m_scene.instance(edge).modelMatrix =
             model({ 0.0f, centers[i].y + sizes[i].y * 0.5f },
                 { sizes[i].x, 1.5f });
+
+        // sedili distribuiti lungo la gradinata
+        const float spacing = 7.0f;
+        const int seatCount = static_cast<int>(sizes[i].x / spacing) - 2;
+
+        for (int j = 0; j < seatCount; ++j)
+        {
+            const float x = (j - (seatCount - 1) * 0.5f) * spacing;
+
+            const auto seat = m_scene.addInstance(seatGeo);
+            m_scene.instance(seat).modelMatrix =
+                model({ x, centers[i].y - 0.5f }, { 4.5f, 3.0f });
+        }
     }
 }
 
