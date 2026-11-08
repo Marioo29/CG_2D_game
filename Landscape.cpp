@@ -120,7 +120,7 @@ Landscape::Landscape()
         {160.0f, 6.0f}
     };
 
-    // la geometria condivisa da TUTTI i sedili.
+    // la geometria condivisa da TUTTI i sedili
     const std::size_t seatGeo = m_scene.addGeometry(
         ShapeGenerator::rectangle(1.0f, 1.0f,
             { 0.34f, 0.43f, 0.57f }));
@@ -147,6 +147,44 @@ Landscape::Landscape()
             const auto seat = m_scene.addInstance(seatGeo);
             m_scene.instance(seat).modelMatrix =
                 model({ x, centers[i].y - 0.5f }, { 4.5f, 3.0f });
+        }
+
+        // due torri con riflettori ai lati dello stadi0
+        const std::size_t poleGeo = m_scene.addGeometry(
+            ShapeGenerator::rectangle(1.0f, 1.0f,
+                { 0.40f, 0.49f, 0.61f }));
+
+        const std::size_t frameGeo = m_scene.addGeometry(
+            ShapeGenerator::rectangle(1.0f, 1.0f,
+                { 0.13f, 0.19f, 0.28f }));
+
+        const std::size_t lightGeo = m_scene.addGeometry(
+            ShapeGenerator::rectangle(1.0f, 1.0f,
+                { 0.97f, 0.94f, 0.72f }));
+
+        const float towerX[] = { -84.0f, 84.0f };
+
+        for (int i = 0; i < 2; ++i)
+        {
+            // palo verticale
+            const auto pole = m_scene.addInstance(poleGeo);
+            m_scene.instance(pole).modelMatrix =
+                model({ towerX[i], 43.0f }, { 1.7f, 18.0f });
+
+            // struttura lampade
+            const auto frame = m_scene.addInstance(frameGeo);
+            m_scene.instance(frame).modelMatrix =
+                model({ towerX[i], 51.0f }, { 14.0f, 5.5f });
+
+            // 3 lampade per ciascun riflettore
+            for (int j = 0; j < 3; ++j)
+            {
+                const float x = towerX[i] + (j - 1) * 4.3f;
+
+                const auto light = m_scene.addInstance(lightGeo);
+                m_scene.instance(light).modelMatrix =
+                    model({ x, 51.0f }, { 3.5f, 3.5f });
+            }
         }
     }
 }
