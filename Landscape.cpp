@@ -151,8 +151,9 @@ Landscape::Landscape()
             m_scene.instance(seat).modelMatrix =
                 model({ x, centers[i].y - 0.5f }, { 4.5f, 3.0f });
         }
+    }
 
-        // due torri con riflettori ai lati dello stadi0
+    // due torri con riflettori ai lati dello stadio
         const std::size_t poleGeo = m_scene.addGeometry(
             ShapeGenerator::rectangle(1.0f, 1.0f,
                 { 0.40f, 0.49f, 0.61f }));
@@ -211,7 +212,6 @@ Landscape::Landscape()
         {
             std::cerr << error << '\n';
         }
-    }
 
 }
 
