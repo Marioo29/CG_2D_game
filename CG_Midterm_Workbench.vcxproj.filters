@@ -1,161 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{05DFCBFE-B3FB-5637-907C-92BD4C600C82}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{442762BC-1EDA-5590-8E09-AE04BE79FFE1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Shaders">
-      <UniqueIdentifier>{4111FC47-52F6-5354-A39C-8C675F028B47}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Third-party">
-      <UniqueIdentifier>{34CD283A-5009-5DD9-B8E2-0B8B6EA2D7FD}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="assets">
-      <UniqueIdentifier>{4f452d06-8ff2-4535-a8c9-26ff1f9b2e01}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="BackgroundRenderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="CoinRenderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="DecorativeShapes.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Game.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Geometry.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Gui.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Input.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Landscape.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Shader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ShaderMaker.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ShapeGenerator.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\glad.c">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\ImGui\imgui.cpp">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_draw.cpp">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_tables.cpp">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_widgets.cpp">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_demo.cpp">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_impl_glfw.cpp">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-    <ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_impl_opengl3.cpp">
-      <Filter>Third-party</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="BackgroundRenderer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CoinRenderer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="DecorativeShapes.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Game.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Geometry.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Gui.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Input.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Landscape.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="MeshData.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Renderer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ShaderMaker.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ShapeGenerator.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerShapeLoader.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="shaders\background.frag">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="shaders\background.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="shaders\basic.frag">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="shaders\basic.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="shaders\coin.vert">
-      <Filter>Shaders</Filter>
-    </None>
-    <None Include="README.md" />
-    <None Include=".gitignore" />
-    <None Include="packages.config" />
-    <None Include="..\..\Downloads\Hermite_Modeller_VisualStudio_2022\football.mtl">
-      <Filter>assets</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="..\..\Downloads\Hermite_Modeller_VisualStudio_2022\football_shape.txt">
-      <Filter>assets</Filter>
-    </Text>
-  </ItemGroup>
+	<ItemGroup>
+		<Filter Include="Source Files">
+			<UniqueIdentifier>{05DFCBFE-B3FB-5637-907C-92BD4C600C82}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Header Files">
+			<UniqueIdentifier>{442762BC-1EDA-5590-8E09-AE04BE79FFE1}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Shaders">
+			<UniqueIdentifier>{4111FC47-52F6-5354-A39C-8C675F028B47}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="Third-party">
+			<UniqueIdentifier>{34CD283A-5009-5DD9-B8E2-0B8B6EA2D7FD}</UniqueIdentifier>
+		</Filter>
+		<Filter Include="assets">
+			<UniqueIdentifier>{4f452d06-8ff2-4535-a8c9-26ff1f9b2e01}</UniqueIdentifier>
+		</Filter>
+	</ItemGroup>
+	<ItemGroup>
+		<ClCompile Include="BackgroundRenderer.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="CoinRenderer.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="DecorativeShapes.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Game.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Geometry.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Gui.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Input.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Landscape.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Renderer.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Scene.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="Shader.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="ShaderMaker.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="ShapeGenerator.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="main.cpp">
+			<Filter>Source Files</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\glad.c">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\ImGui\imgui.cpp">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_draw.cpp">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_tables.cpp">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_widgets.cpp">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_demo.cpp">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_impl_glfw.cpp">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+		<ClCompile Include="dependencies_GL_GLFW\ImGui\imgui_impl_opengl3.cpp">
+			<Filter>Third-party</Filter>
+		</ClCompile>
+	</ItemGroup>
+	<ItemGroup>
+		<ClInclude Include="BackgroundRenderer.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="CoinRenderer.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="DecorativeShapes.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Game.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Geometry.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Gui.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Input.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Landscape.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="MeshData.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Renderer.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Scene.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="Shader.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="ShaderMaker.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="ShapeGenerator.h">
+			<Filter>Header Files</Filter>
+		</ClInclude>
+		<ClInclude Include="PlayerShapeLoader.h" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="shaders\background.frag">
+			<Filter>Shaders</Filter>
+		</None>
+		<None Include="shaders\background.vert">
+			<Filter>Shaders</Filter>
+		</None>
+		<None Include="shaders\basic.frag">
+			<Filter>Shaders</Filter>
+		</None>
+		<None Include="shaders\basic.vert">
+			<Filter>Shaders</Filter>
+		</None>
+		<None Include="shaders\coin.vert">
+			<Filter>Shaders</Filter>
+		</None>
+		<None Include="README.md" />
+		<None Include=".gitignore" />
+		<None Include="packages.config" />
+	</ItemGroup>
 </Project>

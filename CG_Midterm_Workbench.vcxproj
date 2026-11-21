@@ -117,7 +117,6 @@
     <ClInclude Include="ShapeGenerator.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\Downloads\Hermite_Modeller_VisualStudio_2022\football.mtl" />
     <None Include="packages.config" />
     <None Include="shaders\background.frag" />
     <None Include="shaders\background.vert" />
@@ -126,9 +125,6 @@
     <None Include="shaders\coin.vert" />
     <None Include="README.md" />
     <None Include=".gitignore" />
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="..\..\Downloads\Hermite_Modeller_VisualStudio_2022\football_shape.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="packages\glm.1.0.3\build\native\glm.targets" Condition="Exists('packages\glm.1.0.3\build\native\glm.targets')" />
